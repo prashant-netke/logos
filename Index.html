@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Logos — The Philosophy of Consciousness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Galatia:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #08080f;
+    --bg2:      #0e0d1c;
+    --bg3:      #13112a;
+    --indigo:   #6d5acd;
+    --indigo-l: #a78bfa;
+    --gold:     #f0b429;
+    --gold-l:   #fde68a;
+    --sage:     #4ade80;
+    --sage-l:   #86efac;
+    --rose:     #f87171;
+    --rose-l:   #fca5a5;
+    --body:     #c8c3de;
+    --muted:    #7a7494;
+    --white:    #eeeaf8;
+    --border:   rgba(109,90,205,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,8,15,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--indigo-l); letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--indigo-l); }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(109,90,205,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .pulse-ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -58%);
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(109,90,205,0.22);
+    animation: pulseOut 4s ease-out infinite;
+    pointer-events: none;
+  }
+  .pulse-ring:nth-child(2) { animation-delay: 1.3s; width: 420px; height: 420px; }
+  .pulse-ring:nth-child(3) { animation-delay: 2.6s; width: 500px; height: 500px; }
+  @keyframes pulseOut {
+    0%   { opacity: 0.5; transform: translate(-50%,-58%) scale(0.9); }
+    100% { opacity: 0;   transform: translate(-50%,-58%) scale(1.4); }
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--indigo-l); margin-bottom: 1.2rem; opacity: 0.8;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--indigo-l);
+  }
+  .hero-sub {
+    max-width: 560px;
+    font-size: 1.05rem; color: var(--muted);
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-equation {
+    display: inline-block;
+    background: rgba(109,90,205,0.1);
+    border: 1px solid rgba(109,90,205,0.3);
+    border-radius: 8px; padding: 0.9rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem; color: var(--gold-l);
+    letter-spacing: 0.05em;
+  }
+  .scroll-hint {
+    margin-top: 3.5rem;
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    animation: fadeUpDown 2s ease-in-out infinite;
+  }
+  @keyframes fadeUpDown {
+    0%,100% { opacity: 0.3; transform: translateY(0); }
+    50%      { opacity: 0.8; transform: translateY(6px); }
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  section {
+    max-width: 860px; margin: 0 auto;
+    padding: 6rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .chapter-label {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--indigo); margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 400; color: var(--white);
+    line-height: 1.2; margin-bottom: 1.6rem;
+  }
+  h3 {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--indigo-l); margin: 2rem 0 0.7rem;
+  }
+  p { margin-bottom: 1.1rem; color: var(--body); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── EQUATION BLOCKS ──────────────────────────────── */
+  .eq-block {
+    background: rgba(240,180,41,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem; color: var(--gold-l);
+    line-height: 2;
+  }
+  .eq-block .comment {
+    color: var(--muted); font-style: italic;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+  }
+
+  /* ── INSIGHT CARDS ────────────────────────────────── */
+  .insight-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.8rem;
+    margin: 1.5rem 0;
+  }
+  .insight-card .label {
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .insight-card p { margin: 0; font-size: 1.05rem; }
+
+  /* ── TECHNIQUE CARDS ──────────────────────────────── */
+  .technique-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem; margin: 2rem 0;
+  }
+  .technique-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .technique-card:hover {
+    border-color: var(--indigo);
+    transform: translateY(-3px);
+  }
+  .tc-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--indigo);
+    margin-bottom: 0.5rem;
+  }
+  .tc-title {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 1.15rem; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .tc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── METAPHOR CALLOUT ─────────────────────────────── */
+  .metaphor {
+    background: rgba(109,90,205,0.07);
+    border: 1px solid rgba(109,90,205,0.25);
+    border-radius: 10px;
+    padding: 1.2rem 1.6rem;
+    margin: 1.4rem 0;
+    font-style: italic; color: var(--indigo-l);
+    font-size: 0.97rem;
+  }
+  .metaphor::before {
+    content: '"';
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 2rem; color: var(--indigo);
+    line-height: 0; vertical-align: -0.5rem;
+    margin-right: 0.3rem;
+  }
+
+  /* ── BEFORE/AFTER ─────────────────────────────────── */
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .compare-card {
+    border-radius: 10px; padding: 1.3rem;
+  }
+  .compare-card.before {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.25);
+  }
+  .compare-card.after {
+    background: rgba(74,222,128,0.07);
+    border: 1px solid rgba(74,222,128,0.25);
+  }
+  .compare-card .clabel {
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .compare-card.before .clabel { color: var(--rose); }
+  .compare-card.after  .clabel { color: var(--sage); }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card ul li {
+    font-size: 0.88rem; color: var(--body);
+    padding: 0.3rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .compare-card.before ul li::before { content: '—'; position: absolute; left: 0; color: var(--rose); }
+  .compare-card.after  ul li::before { content: '→'; position: absolute; left: 0; color: var(--sage); }
+
+  /* ── LAYER DIAGRAM ────────────────────────────────── */
+  .layer-visual { margin: 2rem auto; display: block; }
+
+  /* ── DOMAIN GRID ──────────────────────────────────── */
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem; margin: 2rem 0;
+  }
+  .domain-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.3rem;
+  }
+  .domain-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .domain-title {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 1.1rem; color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .domain-change { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── PRINCIPLE STRIP ──────────────────────────────── */
+  .principle {
+    background: linear-gradient(135deg, rgba(109,90,205,0.12), rgba(240,180,41,0.07));
+    border: 1px solid rgba(109,90,205,0.3);
+    border-radius: 14px;
+    padding: 2rem 2.2rem;
+    margin: 2rem 0;
+    text-align: center;
+  }
+  .principle p {
+    font-family: 'Cormorant Galatia', serif;
+    font-size: 1.35rem; font-style: italic;
+    color: var(--white); line-height: 1.6; margin: 0;
+  }
+
+  /* ── SVG DIAGRAMS ─────────────────────────────────── */
+  .diagram-wrap {
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    background: var(--bg2);
+  }
+  .diagram-label {
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 0.7rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer p {
+    font-size: 0.8rem; color: var(--muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .technique-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ NAV -->
+<nav>
+  <div class="nav-brand">LOGOS</div>
+  <ul class="nav-links">
+    <li><a href="#model">The Model</a></li>
+    <li><a href="#layers">Self</a></li>
+    <li><a href="#techniques">Techniques</a></li>
+    <li><a href="#die">Die Before Die</a></li>
+    <li><a href="#life">Everyday Life</a></li>
+    <li><a href="#principles">Principles</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ HERO -->
+<div class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+
+  <p class="hero-eyebrow">A Logos Philosophical Framework</p>
+  <h1>You Are Not<br/><em>the Body</em></h1>
+  <p class="hero-sub">
+    A structured exploration of consciousness, identity, death, and what it means
+    to live from the inside out — in equations, metaphors, and clear thinking.
+  </p>
+  <div class="hero-equation">Living Being = F + L &nbsp;|&nbsp; S = P × R</div>
+  <p class="scroll-hint">↓ &nbsp; scroll to explore &nbsp; ↓</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ THE MODEL -->
+<section id="model">
+  <p class="chapter-label">Chapter 01 — The Fundamental Model</p>
+  <h2>Form + Force = Life</h2>
+
+  <p>
+    Every living being is a temporary union of two distinct things: a <strong style="color:var(--sage)">Form</strong> (the physical body — matter, biology, structure) and a <strong style="color:var(--gold)">Life-Force</strong> (consciousness — awareness, the animating energy). Neither alone is sufficient.
+  </p>
+
+  <div class="eq-block">
+    F = Form &nbsp;&nbsp;&nbsp;<span class="comment">— the physical body, matter, biology</span><br/>
+    L = Life-Force &nbsp;<span class="comment">— consciousness, awareness, animating energy</span><br/>
+    <br/>
+    F alone &nbsp;→ dead matter &nbsp;&nbsp;<span class="comment">(a corpse)</span><br/>
+    L alone &nbsp;→ formless energy <span class="comment">(no expression)</span><br/>
+    F + L &nbsp;&nbsp;→ Living Being &nbsp;&nbsp;<span class="comment">(you, right now)</span>
+  </div>
+
+  <p>
+    The sequence of life follows a simple arc: at birth, Form comes together (embryo) and the Life-Force enters. During life, F and L operate in contract. At death, the Form becomes unusable, and the Life-Force departs — not destroyed, but released.
+  </p>
+
+  <!-- DIAGRAM: Cycle of Form and Force -->
+  <div class="diagram-wrap">
+    <div class="diagram-label">Diagram — The Cycle of Form and Force</div>
+    <svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg" style="background:#0e0d1c">
+      <defs>
+        <marker id="aw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a78bfa"/></marker>
+        <marker id="ag" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4ade80"/></marker>
+        <marker id="ao" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0b429"/></marker>
+        <marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f87171"/></marker>
+        <radialGradient id="lGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f0b429" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#f0b429" stop-opacity="0.1"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Universal Consciousness top -->
+      <ellipse cx="350" cy="72" rx="130" ry="38" fill="#1a1040" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="350" y="67" text-anchor="middle" fill="#c4b5fd" font-family="Cormorant Galatia,serif" font-size="15" font-weight="600">Universal Consciousness</text>
+      <text x="350" y="85" text-anchor="middle" fill="#7a7494" font-size="10" font-style="italic" font-family="Inter,sans-serif">The infinite source — formless energy</text>
+
+      <!-- Birth -->
+      <rect x="42" y="175" width="160" height="125" rx="12" fill="#051a10" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="122" y="200" text-anchor="middle" fill="#4ade80" font-family="Cormorant Galatia,serif" font-size="14" font-weight="600">BIRTH</text>
+      <ellipse cx="122" cy="248" rx="28" ry="22" fill="#0d3320" stroke="#4ade80" stroke-width="1.2"/>
+      <ellipse cx="122" cy="248" rx="14" ry="11" fill="url(#lGlow)" opacity="0.7"/>
+      <text x="122" y="253" text-anchor="middle" fill="#fff" font-size="9" font-family="JetBrains Mono,monospace">F+L</text>
+      <text x="122" y="274" text-anchor="middle" fill="#86efac" font-size="10" font-family="Inter,sans-serif">Embryo forms</text>
+      <text x="122" y="288" text-anchor="middle" fill="#86efac" font-size="10" font-family="Inter,sans-serif">Life-Force enters</text>
+
+      <!-- Living Being -->
+      <rect x="257" y="158" width="186" height="158" rx="12" fill="#100d2a" stroke="#f0b429" stroke-width="2"/>
+      <text x="350" y="183" text-anchor="middle" fill="#fde68a" font-family="Cormorant Galatia,serif" font-size="15" font-weight="600">LIVING BEING</text>
+      <ellipse cx="350" cy="258" rx="34" ry="27" fill="#1a1040" stroke="#a78bfa" stroke-width="1.2"/>
+      <ellipse cx="350" cy="258" rx="18" ry="14" fill="url(#lGlow)" opacity="0.85"/>
+      <text x="350" y="263" text-anchor="middle" fill="#1a0800" font-size="10" font-family="JetBrains Mono,monospace" font-weight="500">L</text>
+      <text x="350" y="297" text-anchor="middle" fill="#fde68a" font-size="10" font-family="Inter,sans-serif">F = Body (outer ellipse)</text>
+      <text x="350" y="310" text-anchor="middle" fill="#fde68a" font-size="10" font-family="Inter,sans-serif">L = Consciousness (golden core)</text>
+      <rect x="282" y="322" width="136" height="22" rx="5" fill="#2a1600" stroke="#f0b429" stroke-width="1"/>
+      <text x="350" y="337" text-anchor="middle" fill="#fde68a" font-size="11" font-family="JetBrains Mono,monospace">F + L = Alive</text>
+
+      <!-- Death -->
+      <rect x="498" y="175" width="160" height="125" rx="12" fill="#1a0808" stroke="#f87171" stroke-width="1.5"/>
+      <text x="578" y="200" text-anchor="middle" fill="#fca5a5" font-family="Cormorant Galatia,serif" font-size="14" font-weight="600">DEATH</text>
+      <ellipse cx="578" cy="248" rx="28" ry="22" fill="#2a1010" stroke="#f87171" stroke-width="1.2" stroke-dasharray="5,3"/>
+      <text x="578" y="253" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="JetBrains Mono,monospace">F only</text>
+      <text x="578" y="274" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="Inter,sans-serif">Form unusable</text>
+      <text x="578" y="288" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="Inter,sans-serif">Force departs</text>
+
+      <!-- Matter returns bottom -->
+      <ellipse cx="350" cy="432" rx="120" ry="30" fill="#081408" stroke="#4ade80" stroke-width="1.2"/>
+      <text x="350" y="428" text-anchor="middle" fill="#86efac" font-family="Cormorant Galatia,serif" font-size="13" font-weight="600">Matter Returns to Earth</text>
+      <text x="350" y="444" text-anchor="middle" fill="#4ade80" font-size="10" font-style="italic" font-family="Inter,sans-serif">Atoms recycle — stars, soil, new forms</text>
+
+      <!-- Arrows: Universal → Birth (L enters) -->
+      <path d="M 238,90 Q 140,130 140,172" stroke="#a78bfa" stroke-width="1.6" fill="none" stroke-dasharray="6,3" marker-end="url(#aw)"/>
+      <text x="152" y="140" fill="#c4b5fd" font-size="10" font-style="italic" font-family="Inter,sans-serif">L enters</text>
+
+      <!-- Birth → Living Being -->
+      <path d="M 202,250 L 254,258" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ag)"/>
+
+      <!-- Living Being → Death -->
+      <path d="M 443,258 L 495,252" stroke="#f0b429" stroke-width="1.5" fill="none" marker-end="url(#ao)"/>
+
+      <!-- Death → Universal (L returns) -->
+      <path d="M 578,172 Q 578,120 483,90" stroke="#a78bfa" stroke-width="1.6" fill="none" stroke-dasharray="6,3" marker-end="url(#aw)"/>
+      <text x="568" y="138" fill="#c4b5fd" font-size="10" font-style="italic" font-family="Inter,sans-serif">L returns</text>
+
+      <!-- Death → Matter (F decays) -->
+      <path d="M 578,300 Q 578,385 472,425" stroke="#4ade80" stroke-width="1.3" fill="none" stroke-dasharray="5,3" marker-end="url(#ag)"/>
+      <text x="596" y="370" fill="#86efac" font-size="10" font-style="italic" font-family="Inter,sans-serif">F decays</text>
+
+      <!-- Matter → Birth (recycled) -->
+      <path d="M 232,432 Q 122,415 122,303" stroke="#4ade80" stroke-width="1.2" fill="none" stroke-dasharray="4,4" marker-end="url(#ag)"/>
+      <text x="34" y="378" fill="#86efac" font-size="10" font-style="italic" font-family="Inter,sans-serif">matter</text>
+      <text x="28" y="392" fill="#86efac" font-size="10" font-style="italic" font-family="Inter,sans-serif">recycles</text>
+
+      <!-- Legend -->
+      <rect x="10" y="462" width="680" height="18" rx="5" fill="#13112a" opacity="0.8"/>
+      <circle cx="30" cy="471" r="4" fill="#f0b429"/>
+      <text x="40" y="475" fill="#fde68a" font-size="9" font-family="Inter,sans-serif">L = Life-Force / Consciousness</text>
+      <rect x="190" y="466" width="9" height="9" rx="2" fill="none" stroke="#4ade80" stroke-width="1.3"/>
+      <text x="205" y="475" fill="#86efac" font-size="9" font-family="Inter,sans-serif">F = Form / Body</text>
+      <line x1="320" y1="471" x2="345" y2="471" stroke="#a78bfa" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="352" y="475" fill="#c4b5fd" font-size="9" font-family="Inter,sans-serif">- - Non-physical movement</text>
+      <line x1="520" y1="471" x2="542" y2="471" stroke="#4ade80" stroke-width="1.3"/>
+      <text x="549" y="475" fill="#86efac" font-size="9" font-family="Inter,sans-serif">Physical</text>
+    </svg>
+  </div>
+
+  <div class="metaphor">
+    The radio is the body (F). The signal being broadcast is consciousness (L). When the radio breaks, the signal doesn't stop — it continues, seeking another receiver. The station is still broadcasting.
+  </div>
+
+  <p>
+    Three traditions, one model: Hindu Vedanta calls L the <em>Atman</em> — a localisation of the infinite <em>Brahman</em>, like a wave in the ocean. Stoicism calls it <em>pneuma</em> — the intelligent fire that, at death, rejoins the universal logos. Modern physics agrees structurally: energy is never created or destroyed, only transformed.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ SUFFERING -->
+<section id="suffering">
+  <p class="chapter-label">Chapter 02 — Suffering &amp; Resistance</p>
+  <h2>The Equation That Changes Everything</h2>
+
+  <p>
+    Pain is inevitable. Suffering is not. The distinction is everything, and it reduces to a single equation:
+  </p>
+
+  <div class="eq-block">
+    S = P × R<br/><br/>
+    <span class="comment">S = Suffering &nbsp;&nbsp; P = Pain (unavoidable events) &nbsp;&nbsp; R = Resistance (non-acceptance)</span><br/><br/>
+    When R → 0 &nbsp;(full acceptance), &nbsp;S → 0 &nbsp;even if P remains constant<br/>
+    When R is high, &nbsp;even small P produces large S
+  </div>
+
+  <div class="metaphor">
+    Fighting reality is like arguing with the weather. The weather doesn't care. You just get wet and angry. Acceptance is not surrender — it is the prerequisite for effective action.
+  </div>
+
+  <p>
+    Acceptance is not passivity. It is a clear-eyed acknowledgement of what is, so that your energy goes into response — not into the futile battle against the fact of a thing having happened. The Chinese finger trap: the harder you pull, the tighter it grips.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ LAYERS OF SELF -->
+<section id="layers">
+  <p class="chapter-label">Chapter 03 — Layers of the Self</p>
+  <h2>What You Are Not, and What You Are</h2>
+
+  <p>
+    Most people live their entire lives in the outer layers of experience, never reaching the centre. Think of it as an onion: the further in you go, the closer you get to C — the witness, the pure awareness that was never born and will never die.
+  </p>
+
+  <!-- DIAGRAM: Layers of Self -->
+  <div class="diagram-wrap">
+    <div class="diagram-label">Diagram — The Six Layers of Self</div>
+    <svg viewBox="0 0 820 460" xmlns="http://www.w3.org/2000/svg" style="background:#0e0d1c;font-family:Inter,sans-serif">
+
+      <!-- ══════════════════════════════════════════════ -->
+      <!-- LEFT HALF: pure concentric ellipses, cx=230   -->
+      <!-- ══════════════════════════════════════════════ -->
+
+      <!-- L1 outermost -->
+      <ellipse cx="230" cy="232" rx="210" ry="200" fill="rgba(30,26,60,0.55)" stroke="#2e2a55" stroke-width="1.5"/>
+      <!-- L2 -->
+      <ellipse cx="230" cy="232" rx="172" ry="163" fill="rgba(38,32,80,0.55)" stroke="#3d3770" stroke-width="1.5"/>
+      <!-- L3 -->
+      <ellipse cx="230" cy="232" rx="136" ry="126" fill="rgba(56,46,120,0.55)" stroke="#564ea0" stroke-width="1.5"/>
+      <!-- L4 -->
+      <ellipse cx="230" cy="232" rx="100" ry="90" fill="rgba(80,66,160,0.55)" stroke="#7868c0" stroke-width="1.5"/>
+      <!-- L5 -->
+      <ellipse cx="230" cy="232" rx="65" ry="57" fill="rgba(120,96,210,0.55)" stroke="#a78bfa" stroke-width="1.8"/>
+      <!-- L6 innermost: C -->
+      <ellipse cx="230" cy="232" rx="33" ry="28" fill="rgba(240,180,41,0.30)" stroke="#f0b429" stroke-width="2.2"/>
+      <ellipse cx="230" cy="232" rx="19" ry="16" fill="rgba(240,180,41,0.65)"/>
+      <!-- C label -->
+      <text x="230" y="228" text-anchor="middle" fill="#1a0800" font-family="Cormorant Galatia,serif" font-size="18" font-weight="700">C</text>
+      <text x="230" y="243" text-anchor="middle" fill="#1a0800" font-size="8.5" font-weight="600">AWARENESS</text>
+
+      <!-- Depth arrow on far left -->
+      <line x1="10" y1="42" x2="10" y2="418" stroke="#2e2a55" stroke-width="1" stroke-dasharray="3,3"/>
+      <polygon points="5,48 15,48 10,38" fill="#3d3770"/>
+      <polygon points="5,412 15,412 10,422" fill="#f0b429"/>
+      <text x="22" y="110" fill="#3d3770" font-size="9" transform="rotate(90,22,110)">SURFACE</text>
+      <text x="22" y="360" fill="#f0b429" font-size="9" transform="rotate(90,22,360)">CENTRE</text>
+
+      <!-- Divider between left and right -->
+      <line x1="460" y1="20" x2="460" y2="440" stroke="#2a2650" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- ══════════════════════════════════════════════ -->
+      <!-- RIGHT HALF: clean legend rows, x starts 480  -->
+      <!-- ══════════════════════════════════════════════ -->
+
+      <!-- Header -->
+      <text x="640" y="42" text-anchor="middle" fill="#7a7494" font-size="10" letter-spacing="2">LAYERS OF SELF</text>
+      <line x1="480" y1="52" x2="800" y2="52" stroke="#2a2650" stroke-width="1"/>
+
+      <!-- Row heights: 52 + n*65 for n=0..5 -->
+
+      <!-- ROW 1: External World -->
+      <rect x="480" y="62" width="320" height="58" rx="6" fill="rgba(30,26,60,0.4)"/>
+      <rect x="480" y="62" width="5" height="58" rx="2" fill="#2e2a55"/>
+      <text x="498" y="82" fill="#5a5490" font-size="10" font-weight="600" letter-spacing="1">LAYER 1</text>
+      <text x="498" y="98" fill="#8878b8" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">External World</text>
+      <text x="498" y="112" fill="#4a4478" font-size="10">events · people · situations · things</text>
+
+      <!-- ROW 2: Body Sensations -->
+      <rect x="480" y="126" width="320" height="58" rx="6" fill="rgba(38,32,80,0.4)"/>
+      <rect x="480" y="126" width="5" height="58" rx="2" fill="#3d3770"/>
+      <text x="498" y="146" fill="#6457a8" font-size="10" font-weight="600" letter-spacing="1">LAYER 2</text>
+      <text x="498" y="162" fill="#9080c8" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">Body Sensations</text>
+      <text x="498" y="176" fill="#5a4f90" font-size="10">hunger · pain · pleasure · fatigue</text>
+
+      <!-- ROW 3: Emotions -->
+      <rect x="480" y="190" width="320" height="58" rx="6" fill="rgba(56,46,120,0.4)"/>
+      <rect x="480" y="190" width="5" height="58" rx="2" fill="#564ea0"/>
+      <text x="498" y="210" fill="#8070c0" font-size="10" font-weight="600" letter-spacing="1">LAYER 3</text>
+      <text x="498" y="226" fill="#a090d8" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">Emotions</text>
+      <text x="498" y="240" fill="#7060b0" font-size="10">fear · joy · anger · love · grief</text>
+
+      <!-- ROW 4: Thoughts -->
+      <rect x="480" y="254" width="320" height="58" rx="6" fill="rgba(80,66,160,0.4)"/>
+      <rect x="480" y="254" width="5" height="58" rx="2" fill="#7868c0"/>
+      <text x="498" y="274" fill="#a090d8" font-size="10" font-weight="600" letter-spacing="1">LAYER 4</text>
+      <text x="498" y="290" fill="#c0b0e8" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">Thoughts</text>
+      <text x="498" y="304" fill="#9080c0" font-size="10">beliefs · memories · plans · narratives</text>
+
+      <!-- ROW 5: Ego -->
+      <rect x="480" y="318" width="320" height="58" rx="6" fill="rgba(120,96,210,0.4)"/>
+      <rect x="480" y="318" width="5" height="58" rx="2" fill="#a78bfa"/>
+      <text x="498" y="338" fill="#c4b5fd" font-size="10" font-weight="600" letter-spacing="1">LAYER 5</text>
+      <text x="498" y="354" fill="#d4c8ff" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">Ego</text>
+      <text x="498" y="368" fill="#b0a0e8" font-size="10">"I am X" identity stories · roles · labels</text>
+
+      <!-- ROW 6: C — Pure Awareness -->
+      <rect x="480" y="382" width="320" height="58" rx="6" fill="rgba(240,180,41,0.10)"/>
+      <rect x="480" y="382" width="5" height="58" rx="2" fill="#f0b429"/>
+      <text x="498" y="402" fill="#f0b429" font-size="10" font-weight="600" letter-spacing="1">LAYER 6 — THE CENTRE</text>
+      <text x="498" y="418" fill="#fde68a" font-size="13" font-style="italic" font-family="Cormorant Galatia,serif">Pure Awareness — C</text>
+      <text x="498" y="432" fill="#c8a840" font-size="10">the witness · cannot be removed · what you are</text>
+
+      <!-- Connector dots: small circles linking ellipse ring to legend row -->
+      <!-- Each dot sits on right edge of its ellipse, with a dashed line to legend left edge -->
+      <!-- L1: right edge of ellipse at x=440, y=232 → row1 midpoint y=91 -->
+      <circle cx="438" cy="130" r="3" fill="#2e2a55"/>
+      <line x1="438" y1="130" x2="479" y2="91" stroke="#2e2a55" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- L2: right edge ~x=400 -->
+      <circle cx="400" cy="180" r="3" fill="#3d3770"/>
+      <line x1="400" y1="180" x2="479" y2="155" stroke="#3d3770" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- L3: right edge ~x=364 -->
+      <circle cx="364" cy="210" r="3" fill="#564ea0"/>
+      <line x1="364" y1="210" x2="479" y2="219" stroke="#564ea0" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- L4: right edge ~x=328 -->
+      <circle cx="328" cy="232" r="3" fill="#7868c0"/>
+      <line x1="328" y1="232" x2="479" y2="283" stroke="#7868c0" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- L5: right edge ~x=293 -->
+      <circle cx="294" cy="238" r="3" fill="#a78bfa"/>
+      <line x1="294" y1="238" x2="479" y2="347" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- L6/C: right edge ~x=261 -->
+      <circle cx="262" cy="232" r="3" fill="#f0b429"/>
+      <line x1="262" y1="232" x2="479" y2="411" stroke="#f0b429" stroke-width="1" stroke-dasharray="4,3"/>
+
+    </svg>
+  </div>
+
+  <div class="eq-block">
+    C = Self − (body + thoughts + emotions + ego + memory)<br/><br/>
+    <span class="comment">What remains when everything that can be removed is removed — that is C.</span><br/>
+    <span class="comment">It has no name because it is the namer. No form because it perceives form.</span>
+  </div>
+
+  <div class="metaphor">
+    You are peeling an onion looking for the "real" onion. Layer after layer comes off. At the centre — there is no layer. There is only the hand that was peeling. That hand is C.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ TECHNIQUES -->
+<section id="techniques">
+  <p class="chapter-label">Chapter 04 — Six Techniques</p>
+  <h2>Turning the Torch Around</h2>
+
+  <p>
+    Your attention is almost always pointed outward — at objects, people, problems, pleasures. These six techniques are variations of one move: <strong style="color:var(--indigo-l)">turning the torch around</strong> to see what is doing the seeing.
+  </p>
+
+  <div class="technique-grid">
+    <div class="technique-card">
+      <div class="tc-number">01</div>
+      <div class="tc-title">The Witness Practice</div>
+      <div class="tc-desc">In any experience, pause and ask: <em>"Who is aware of this?"</em> You notice anxiety — now who is noticing? The looker cannot be found as an object. That openness is C.</div>
+    </div>
+    <div class="technique-card">
+      <div class="tc-number">02</div>
+      <div class="tc-title">Meditation</div>
+      <div class="tc-desc">Watch thoughts arise without following them. When a thought ends, before the next begins — there is a gap of pure silence. That silence is C. Meditation widens the gap.</div>
+    </div>
+    <div class="technique-card">
+      <div class="tc-number">03</div>
+      <div class="tc-title">Body Scan Without Identification</div>
+      <div class="tc-desc">Move attention through the body saying <em>"there is warmth here"</em> — not "I feel." The pronoun shift breaks the merger. You become the observer, not the owner.</div>
+    </div>
+    <div class="technique-card">
+      <div class="tc-number">04</div>
+      <div class="tc-title">The Breath as Anchor</div>
+      <div class="tc-desc">Watch the breath. Then notice: something is watching. The breath is the river. C is the riverbank — the stable thing the river flows through.</div>
+    </div>
+    <div class="technique-card">
+      <div class="tc-number">05</div>
+      <div class="tc-title">Neti Neti — "Not This"</div>
+      <div class="tc-desc">Systematically eliminate: <em>Am I the body? Not this. Am I thoughts? Not this. Am I emotions? Not this.</em> What remains after all is removed cannot be removed. That is C.</div>
+    </div>
+    <div class="technique-card">
+      <div class="tc-number">06</div>
+      <div class="tc-title">The "I Am" Practice</div>
+      <div class="tc-desc">Say internally: <em>"I am..."</em> — and stop. Don't add a label. Rest in bare existence. That sense of simply being here, aware, before any label — is the most fundamental truth about you.</div>
+    </div>
+  </div>
+
+  <div class="eq-block">
+    "I feel pain" &nbsp;&nbsp;&nbsp;→ Identity merged with sensation → R increases → S increases<br/>
+    "There is pain" → Identity as witness &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ R decreases → S decreases<br/><br/>
+    <span class="comment">Same event. Completely different suffering. The pronoun is the lever.</span>
+  </div>
+
+  <div class="metaphor">
+    Your mind is like a browser with 40 tabs open — mostly things from yesterday and worries about tomorrow. The present moment is the one tab you keep forgetting to click. These techniques are how you click it.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ DIE BEFORE DIE -->
+<section id="die">
+  <p class="chapter-label">Chapter 05 — The Radical Method</p>
+  <h2>"Die Before You Die"</h2>
+
+  <p>
+    Every mystical tradition arrives at the same threshold: <em>what if you could experience what remains when body, thoughts, emotions, and ego are stripped away — without physically dying?</em> This is the practice they all call dying before death.
+  </p>
+
+  <div class="eq-block">
+    Physical death &nbsp;= F ends &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(involuntary, permanent)<br/>
+    Mystical death &nbsp;= belief that "I = F" ends &nbsp;(voluntary, reversible)<br/><br/>
+    <span class="comment">The body doesn't go anywhere. What dies is the mistaken identity.</span><br/><br/>
+    Fear of death ∝ Strength of identification with F<br/>
+    As identification with F → 0, &nbsp;Fear of death → 0
+  </div>
+
+  <!-- DIAGRAM: Before/After identity shift -->
+  <div class="diagram-wrap">
+    <div class="diagram-label">Diagram — The Identity Shift</div>
+    <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" style="background:#0e0d1c">
+      <defs>
+        <marker id="ash" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0b429"/></marker>
+      </defs>
+
+      <!-- BEFORE panel -->
+      <rect x="20" y="20" width="268" height="220" rx="12" fill="#1a0808" stroke="#f87171" stroke-width="1.5"/>
+      <text x="154" y="46" text-anchor="middle" fill="#fca5a5" font-family="Cormorant Galatia,serif" font-size="14" font-weight="600">BEFORE — Ego Identity</text>
+
+      <!-- Stack of layers: body > emotions > thoughts > name -->
+      <rect x="44" y="58" width="220" height="28" rx="5" fill="#2a1010" stroke="#f87171" stroke-width="1" opacity="0.8"/>
+      <text x="154" y="77" text-anchor="middle" fill="#fca5a5" font-size="11" font-family="Inter,sans-serif">Body — I am my appearance</text>
+
+      <rect x="44" y="90" width="220" height="28" rx="5" fill="#2a1010" stroke="#f87171" stroke-width="1" opacity="0.75"/>
+      <text x="154" y="109" text-anchor="middle" fill="#fca5a5" font-size="11" font-family="Inter,sans-serif">Emotions — I am what I feel</text>
+
+      <rect x="44" y="122" width="220" height="28" rx="5" fill="#2a1010" stroke="#f87171" stroke-width="1" opacity="0.7"/>
+      <text x="154" y="141" text-anchor="middle" fill="#fca5a5" font-size="11" font-family="Inter,sans-serif">Thoughts — I am my beliefs</text>
+
+      <rect x="44" y="154" width="220" height="28" rx="5" fill="#2a1010" stroke="#f87171" stroke-width="1" opacity="0.65"/>
+      <text x="154" y="173" text-anchor="middle" fill="#fca5a5" font-size="11" font-family="Inter,sans-serif">Name &amp; Story — I am my past</text>
+
+      <rect x="44" y="195" width="220" height="28" rx="5" fill="#f87171" opacity="0.2" stroke="#f87171" stroke-width="1"/>
+      <text x="154" y="214" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter,sans-serif">→ Identity threatened by events</text>
+
+      <!-- Arrow -->
+      <path d="M 296,130 L 344,130" stroke="#f0b429" stroke-width="2" fill="none" marker-end="url(#ash)"/>
+      <text x="320" y="123" text-anchor="middle" fill="#f0b429" font-size="10" font-family="Inter,sans-serif">shift</text>
+
+      <!-- AFTER panel -->
+      <rect x="352" y="20" width="268" height="220" rx="12" fill="#051a10" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="486" y="46" text-anchor="middle" fill="#86efac" font-family="Cormorant Galatia,serif" font-size="14" font-weight="600">AFTER — C Identity</text>
+
+      <!-- C as ground, other layers functional not identity -->
+      <rect x="376" y="58" width="220" height="28" rx="5" fill="#0a1f10" stroke="#4ade80" stroke-width="1" opacity="0.6"/>
+      <text x="486" y="77" text-anchor="middle" fill="#86efac" font-size="11" font-family="Inter,sans-serif">Body — a vehicle I use</text>
+
+      <rect x="376" y="90" width="220" height="28" rx="5" fill="#0a1f10" stroke="#4ade80" stroke-width="1" opacity="0.55"/>
+      <text x="486" y="109" text-anchor="middle" fill="#86efac" font-size="11" font-family="Inter,sans-serif">Emotions — signals I observe</text>
+
+      <rect x="376" y="122" width="220" height="28" rx="5" fill="#0a1f10" stroke="#4ade80" stroke-width="1" opacity="0.5"/>
+      <text x="486" y="141" text-anchor="middle" fill="#86efac" font-size="11" font-family="Inter,sans-serif">Thoughts — tools I deploy</text>
+
+      <!-- C centre glowing -->
+      <rect x="376" y="154" width="220" height="60" rx="8" fill="rgba(240,180,41,0.12)" stroke="#f0b429" stroke-width="1.5"/>
+      <text x="486" y="178" text-anchor="middle" fill="#fde68a" font-family="Cormorant Galatia,serif" font-size="15" font-weight="600">C — Pure Awareness</text>
+      <text x="486" y="200" text-anchor="middle" fill="#fde68a" font-size="10" font-family="Inter,sans-serif">Identity rooted here — cannot be threatened</text>
+    </svg>
+  </div>
+
+  <h3>The Five-Step Practice</h3>
+
+  <div class="eq-block">
+    Step 1: Lie still — surrender all voluntary movement<br/>
+    Step 2: Release the body — "This body will die. I am watching it. I am not it."<br/>
+    Step 3: Release thoughts — let arise, don't follow<br/>
+    Step 4: Release name and story — "For this moment, I am nobody"<br/>
+    Step 5: Rest as what remains — that which cannot be released is C
+  </div>
+
+  <p>Three traditions, one insight:</p>
+  <p><strong style="color:var(--indigo-l)">Sufi (Fana):</strong> The drop dissolves into the ocean. It doesn't disappear — it becomes ocean.</p>
+  <p><strong style="color:var(--gold)">Hindu Vedanta (Samadhi):</strong> Pure awareness — Sat-Chit-Ananda: being, consciousness, bliss — as the natural state of C when unobstructed.</p>
+  <p><strong style="color:var(--sage)">Zen (The Great Death):</strong> "You must die completely — then you are reborn as everything." The small self dies. What remains was always there.</p>
+
+  <div class="principle">
+    <p>Physical death removes the body from you — involuntarily, at the end.<br/>
+    "Dying before death" removes you from over-identification with the body — voluntarily, while you're still alive.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ EVERYDAY LIFE -->
+<section id="life">
+  <p class="chapter-label">Chapter 06 — Monday Morning</p>
+  <h2>What Actually Changes in Real Life</h2>
+
+  <p>
+    The most practical question: <em>if you identify as C rather than as body and ego — what does a normal day look like?</em> The answer is counterintuitive. The change is not <em>what</em> you do. It is <em>from where</em> you do it.
+  </p>
+
+  <div class="eq-block">
+    Before: Action driven by fear, lack, ego-protection, approval-seeking<br/>
+    After:  Same actions, driven by clarity, choice, and presence<br/><br/>
+    Output (actions) ≈ same or better<br/>
+    Source (motivation) = completely different<br/><br/>
+    <span class="comment">Same wood. Same water. The one carrying it has changed entirely.</span>
+  </div>
+
+  <div class="domain-grid">
+    <div class="domain-card">
+      <div class="domain-icon">💼</div>
+      <div class="domain-title">Career</div>
+      <div class="domain-change">Work shifts from proving something to expressing competence. A bad meeting is just a bad meeting — not an identity threat. The background anxiety about "am I enough?" goes quiet.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-icon">💰</div>
+      <div class="domain-title">Money &amp; Expenses</div>
+      <div class="domain-change">Unexpected bills stop triggering ego-fear ("I am not safe"). They become problems to solve. Same bill — completely different internal experience. Better decisions follow.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-icon">👨‍👩‍👧‍👦</div>
+      <div class="domain-title">Family</div>
+      <div class="domain-change">Love becomes less needy and more free. You stop needing your children to succeed to feel like a good parent. You're simply present with them — fully, without an agenda.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-icon">🤝</div>
+      <div class="domain-title">Relationships</div>
+      <div class="domain-change">Ego-love = "I love you + I need you to make me feel okay." C-love = "I love you — full stop." The relationships get warmer, not colder. You are finally actually there.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-icon">🌦️</div>
+      <div class="domain-title">Daily Problems</div>
+      <div class="domain-change">Problems are weather, not climate. They pass. Your baseline state is undisturbed. Time to return to equilibrium drops from hours to minutes.</div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-icon">🔇</div>
+      <div class="domain-title">The Hum Disappears</div>
+      <div class="domain-change">The low-level static — "am I enough? Is this right? What if it falls apart?" — is the ego's sound. When identity roots in C, which cannot be threatened, that hum goes quiet.</div>
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER comparison -->
+  <h3>The Before / After Comparison</h3>
+  <div class="compare-grid">
+    <div class="compare-card before">
+      <div class="clabel">Before — Ego-Rooted</div>
+      <ul>
+        <li>Work = identity + income</li>
+        <li>Bad meeting ruins the day</li>
+        <li>Love requires return</li>
+        <li>Bill triggers existential fear</li>
+        <li>Present but mentally absent</li>
+        <li>Doing + Achieving + Worrying</li>
+        <li>Background hum: always on</li>
+      </ul>
+    </div>
+    <div class="compare-card after">
+      <div class="clabel">After — Consciousness-Rooted</div>
+      <ul>
+        <li>Work = craft + income</li>
+        <li>Bad meeting = data, then move on</li>
+        <li>Love needs nothing in return</li>
+        <li>Bill = problem to solve, calmly</li>
+        <li>Fully present, no inner noise</li>
+        <li>Doing + Achieving + Presence</li>
+        <li>Background hum: silent</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eq-block">
+    Let T = time to return to equilibrium after a disturbance<br/><br/>
+    Before realisation: T = hours or days<br/>
+    After realisation:  T = minutes or seconds<br/><br/>
+    <span class="comment">You still feel the disturbance. You are not numb. But the roots go deeper,</span><br/>
+    <span class="comment">so the storm moves the branches without uprooting the tree.</span>
+  </div>
+
+  <div class="metaphor">
+    An actor who forgets they're acting panics when the villain appears on stage. An actor who remembers they're acting plays the scene with full intensity — and walks off stage when it's done, unchanged at the core. You become a far better actor — because the performance is no longer confused with survival.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ PRINCIPLES -->
+<section id="principles">
+  <p class="chapter-label">Chapter 07 — Core Principles</p>
+  <h2>Compressed Truths to Carry Forward</h2>
+
+  <div class="insight-card">
+    <div class="label">On Suffering</div>
+    <p>S = P × R. The same painful event produces different suffering depending on how much resistance (non-acceptance) is applied. Reducing resistance is the primary lever — not reducing pain.</p>
+  </div>
+
+  <div class="insight-card">
+    <div class="label">On Identity</div>
+    <p>You are not the body, the thoughts, the emotions, or the name. You are C — the awareness that notices all of these. Everything else is something you <em>have</em>. C is what you <em>are</em>.</p>
+  </div>
+
+  <div class="insight-card">
+    <div class="label">On Death</div>
+    <p>Life = a temporary contract between Form and Force. Birth = the contract begins. Death = the contract ends — not the destruction of either party. Fear of death ∝ identification with F.</p>
+  </div>
+
+  <div class="insight-card">
+    <div class="label">On "Dying Before You Die"</div>
+    <p>Physical death removes the body from you — involuntarily. Mystical death removes your merger with the body — voluntarily. When you've already relocated identity to C, physical death loses its terror.</p>
+  </div>
+
+  <div class="insight-card">
+    <div class="label">On Everyday Life After Realisation</div>
+    <p>"Before enlightenment — chop wood, carry water. After enlightenment — chop wood, carry water." The wood is the same. The water is the same. The one carrying it has changed entirely.</p>
+  </div>
+
+  <div class="insight-card">
+    <div class="label">On the Missing Motivator</div>
+    <p>When fear and ego are no longer running the engine — what remains is purpose. The next question after locating C is not "what am I?" but "what does this awareness choose to do in this particular form, in this particular life?"</p>
+  </div>
+
+  <!-- Final equation diagram -->
+  <div class="diagram-wrap" style="margin-top:2.5rem">
+    <div class="diagram-label">Diagram — The Complete Equation Set</div>
+    <svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="background:#0e0d1c;font-family:'JetBrains Mono',monospace">
+
+      <text x="320" y="30" text-anchor="middle" fill="#7a7494" font-size="11" font-family="Inter,sans-serif" font-style="italic">The Logos Framework — All Equations</text>
+
+      <!-- Row 1 -->
+      <rect x="30" y="48" width="278" height="60" rx="8" fill="rgba(240,180,41,0.07)" stroke="#f0b429" stroke-width="1"/>
+      <text x="169" y="73" text-anchor="middle" fill="#f0b429" font-size="13">S = P × R</text>
+      <text x="169" y="96" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">Suffering = Pain × Resistance</text>
+
+      <rect x="332" y="48" width="278" height="60" rx="8" fill="rgba(109,90,205,0.07)" stroke="#a78bfa" stroke-width="1"/>
+      <text x="471" y="73" text-anchor="middle" fill="#a78bfa" font-size="13">F + L = Being</text>
+      <text x="471" y="96" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">Form + Life-Force = Living Being</text>
+
+      <!-- Row 2 -->
+      <rect x="30" y="128" width="278" height="60" rx="8" fill="rgba(74,222,128,0.07)" stroke="#4ade80" stroke-width="1"/>
+      <text x="169" y="153" text-anchor="middle" fill="#4ade80" font-size="12">C = Self − (F + T + E + Ego)</text>
+      <text x="169" y="175" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">Consciousness = what remains after elimination</text>
+
+      <rect x="332" y="128" width="278" height="60" rx="8" fill="rgba(248,113,113,0.07)" stroke="#f87171" stroke-width="1"/>
+      <text x="471" y="153" text-anchor="middle" fill="#f87171" font-size="12">Fear ∝ Identification(F)</text>
+      <text x="471" y="175" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">Fear of death scales with ego-attachment to body</text>
+
+      <!-- Row 3 -->
+      <rect x="30" y="208" width="278" height="60" rx="8" fill="rgba(167,139,250,0.07)" stroke="#a78bfa" stroke-width="1"/>
+      <text x="169" y="233" text-anchor="middle" fill="#c4b5fd" font-size="12">Meaning ∝ Commitment</text>
+      <text x="169" y="255" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">Clarity is inversely proportional to open options</text>
+
+      <rect x="332" y="208" width="278" height="60" rx="8" fill="rgba(240,180,41,0.07)" stroke="#f0b429" stroke-width="1"/>
+      <text x="471" y="228" text-anchor="middle" fill="#fde68a" font-size="11">Growth = Discomfort</text>
+      <text x="471" y="246" text-anchor="middle" fill="#fde68a" font-size="11">+ Reflection + Time</text>
+      <text x="471" y="264" text-anchor="middle" fill="#7a7494" font-size="9" font-family="Inter,sans-serif">No discomfort, no growth</text>
+
+      <!-- Label row dividers -->
+      <line x1="310" y1="48" x2="310" y2="268" stroke="#3a3360" stroke-width="1" stroke-dasharray="3,3"/>
+    </svg>
+  </div>
+
+  <div class="principle" style="margin-top:2.5rem">
+    <p>
+      "You are L, temporarily housed in F.<br/>
+      Birth = the housing begins. Death = the housing ends.<br/>
+      Neither L nor F is destroyed. Only the contract between them expires.<br/><br/>
+      <em>You are not the body. You are what is using the body.</em>"
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <p style="font-size:1.1rem;color:var(--indigo-l);font-family:'Cormorant Galatia',serif;margin-bottom:0.5rem">LOGOS</p>
+  <p>A personal philosophical framework — built through conversation, refined through reflection.</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem">
+    "You exist to turn fog into geometry. Raw experience → structure → insight → wisdom."
+  </p>
+</footer>
+
+</body>
+</html>
